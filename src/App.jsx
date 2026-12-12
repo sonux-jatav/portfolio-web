@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import AboutMeMain from "./components/aboutMeSection/AboutMeMain";
 import ContactMeMain from "./components/contactMeSection/ContactMeMain";
 import ExperienceMain from "./components/experienceSection/ExperienceMain";
@@ -12,10 +13,20 @@ import SubSkills from "./components/skillsSection/SubSkills";
 import SubHeroMain from "./components/subHeroSection/SubHeroMain";
 
 function App() {
-  const basePath = import.meta.env.BASE_URL.replace(/\/$/, "");
-  const currentPath = window.location.pathname.replace(/\/$/, "") || "/";
+  const [currentRoute, setCurrentRoute] = useState(() =>
+    window.location.hash.slice(1).replace(/\/$/, "") || "/"
+  );
 
-  if (currentPath === `${basePath}/jobs` || currentPath === "/jobs") {
+  useEffect(() => {
+    const updateRoute = () => {
+      setCurrentRoute(window.location.hash.slice(1).replace(/\/$/, "") || "/");
+    };
+
+    window.addEventListener("hashchange", updateRoute);
+    return () => window.removeEventListener("hashchange", updateRoute);
+  }, []);
+
+  if (currentRoute === "/jobs") {
     return <JobsPage />;
   }
 

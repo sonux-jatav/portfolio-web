@@ -7,10 +7,6 @@ const getOptions = (key) =>
   [...new Set(jobListings.map((job) => job[key]).filter(Boolean))].sort();
 
 const JobsPage = () => {
-  const basePath = import.meta.env.BASE_URL.replace(/\/$/, "");
-  const portfolioPath = window.location.pathname.startsWith(`${basePath}/`)
-    ? `${basePath}/`
-    : "/";
   const [search, setSearch] = useState("");
   const [location, setLocation] = useState("");
   const [experience, setExperience] = useState("");
@@ -43,7 +39,7 @@ const JobsPage = () => {
     <main className="min-h-screen bg-gradient-to-br from-black to-cyan-950 px-4 py-8 text-white sm:px-6 sm:py-12">
       <div className="mx-auto max-w-6xl">
         <a
-          href={portfolioPath}
+          href="#/"
           className="inline-flex items-center gap-2 rounded-full border border-cyan-800 px-4 py-2 text-sm font-medium text-cyan-100 transition-colors hover:border-orange hover:text-orange focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-orange"
         >
           <LuArrowLeft aria-hidden="true" />

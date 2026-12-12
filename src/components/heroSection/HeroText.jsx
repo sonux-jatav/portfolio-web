@@ -49,7 +49,7 @@ const HeroText = () => {
       </motion.p>
 
       <motion.a
-        href={`${import.meta.env.BASE_URL}jobs`}
+        href="#/jobs"
         variants={fadeIn("up", 0.8)}
         initial="hidden"
         whileInView="show"
