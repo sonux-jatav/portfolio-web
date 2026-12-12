@@ -5,7 +5,7 @@ import SingleInfo from "./SingleInfo";
 
 const ContactInfo = () => {
   return (
-    <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4 sm:gap-8 md:gap-12 w-full max-w-[800px] mx-auto">
+    <div className="mx-auto flex w-full max-w-[800px] min-w-0 flex-col items-start gap-4">
       <SingleInfo text="sonuj22661@gmail.com" Image={HiOutlineMail} />
       <SingleInfo text="+91 7999112389" Image={FiPhone} />
       <SingleInfo text="Jabalpur, MP." Image={IoLocationOutline} />

@@ -5,12 +5,12 @@ const ContactMeMain = () => {
   return (
     <div
       id="contact"
-      className="max-w-[1200px] mx-auto items-center justify-center mt-[100px] px-4"
+      className="mx-auto mt-20 w-full max-w-[1200px] min-w-0 px-4 sm:mt-24"
     >
-      <h2 className="text-4xl sm:text-5xl md:text-6xl text-cyan mb-6 sm:mb-8 md:mb-10 text-center">
+      <h2 className="mb-6 text-center text-3xl text-cyan sm:mb-8 sm:text-4xl md:mb-10 md:text-5xl lg:text-6xl">
         Contact Me
       </h2>
-      <div className="flex flex-col lg:flex-row justify-between gap-12 lg:gap-24 bg-brown p-6 sm:p-8 rounded-2xl">
+      <div className="flex min-w-0 flex-col justify-between gap-8 rounded-2xl bg-brown p-4 sm:gap-10 sm:p-8 lg:flex-row lg:items-start lg:gap-12">
         <ContactMeLeft />
         <ContactMeRight />
       </div>

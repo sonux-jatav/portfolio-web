@@ -3,7 +3,7 @@ import ContactText from "./ContactText";
 
 const ContactMeLeft = () => {
   return (
-    <div className="flex flex-col gap-6 sm:gap-8 w-full max-w-[700px] mx-auto px-4 md:px-0">
+    <div className="mx-auto flex w-full min-w-0 max-w-[700px] flex-col gap-6 sm:gap-8 lg:flex-1">
       <ContactText />
       <ContactForm />
     </div>

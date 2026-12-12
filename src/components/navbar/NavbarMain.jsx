@@ -55,8 +55,10 @@ const NavbarMain = () => {
       </div>
 
       {/* Mobile Dropdown */}
-      {menuOpen && (
-        <div className="lg:hidden flex flex-col bg-black mt-2 rounded-b-lg border border-orange overflow-hidden">
+      <div
+        id="mobile-navigation"
+        className={`${menuOpen ? "flex" : "hidden"} lg:hidden flex-col bg-black mt-2 rounded-b-lg border border-orange overflow-hidden`}
+      >
           {links.map((link, idx) => (
             <Link
               key={idx}
@@ -71,8 +73,7 @@ const NavbarMain = () => {
               {link.name}
             </Link>
           ))}
-        </div>
-      )}
+      </div>
     </nav>
   );
 };

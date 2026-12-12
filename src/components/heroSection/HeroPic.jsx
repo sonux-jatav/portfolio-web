@@ -9,17 +9,16 @@ const HeroPic = () => {
       initial="hidden"
       whileInView="show"
       viewport={{ once: false, amount: 0 }}
-      className=" h-full flex items-center justify-center "
+      className="relative flex h-full w-full max-w-[500px] shrink-0 items-center justify-center"
     >
       <img
         src="/portfolio-web/images/cropped_circle_image (3).png"
         alt="Sonu jatav photo."
-        className="max-h-[450px] w-auto"
+        className="max-h-[min(450px,90vw)] max-w-full object-contain"
       />
 
-      <div className=" absolute flex justify-center items-center animate-pulse ">
-        <PiHexagonThin className=" text-blue-300 md:h-[90%] sm:h-[120%] min-h-[600px] w-auto text-cyan
-         blur-md  animate-[spin_50s_linear_infinite] " />
+      <div className="pointer-events-none absolute inset-0 flex animate-pulse items-center justify-center" aria-hidden="true">
+        <PiHexagonThin className="h-[min(100vw,600px)] w-[min(100vw,600px)] max-w-full text-blue-300 text-cyan blur-md animate-[spin_50s_linear_infinite]" />
       </div>
     </motion.div>
   );

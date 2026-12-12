@@ -38,9 +38,9 @@ const experiences = [
 
 const AllExperiences = () => {
   return (
-    <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-8">
+    <div className="flex flex-col gap-4 xl:flex-row xl:items-center xl:justify-between xl:gap-6">
       {experiences.map((experience, index) => (
-        <div key={index} className="flex flex-col md:flex-row items-center gap-6">
+        <div key={index} className="flex min-w-0 flex-col items-center gap-3 xl:flex-row xl:gap-5">
           <SingleExperience experience={experience} />
 
           {/* Arrow only for desktop */}
@@ -50,7 +50,7 @@ const AllExperiences = () => {
               initial="hidden"
               whileInView="show"
               viewport={{ once: false, amount: 0.7 }}
-              className="hidden md:block"
+              className="hidden xl:block"
             >
               <FaArrowRightLong className="text-5xl text-orange" />
             </motion.div>
