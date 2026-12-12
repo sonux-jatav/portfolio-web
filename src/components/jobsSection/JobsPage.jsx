@@ -2,29 +2,50 @@ import { useState } from "react";
 import { LuArrowLeft, LuSearch } from "react-icons/lu";
 import JobCard from "./JobCard";
 import { jobListings } from "../../data/jobs";
+import { parseJobDate } from "./jobListingUtils";
 
 const getOptions = (key) =>
-  [...new Set(jobListings.map((job) => job[key]).filter(Boolean))].sort();
+  [...new Set(jobListings.map((job) => job?.[key]).filter(Boolean))].sort();
+
+const getExperienceOptions = () =>
+  [...
+    new Set(
+      jobListings
+        .map((job) => job?.eligibility || job?.experience)
+        .filter(Boolean)
+    ),
+  ].sort();
 
 const JobsPage = () => {
   const [search, setSearch] = useState("");
   const [location, setLocation] = useState("");
   const [experience, setExperience] = useState("");
   const [type, setType] = useState("");
+  const [sortBy, setSortBy] = useState("newest");
   const listingsAreValid = Array.isArray(jobListings);
   const query = search.trim().toLowerCase();
 
   const filteredJobs = listingsAreValid
     ? jobListings.filter((job) => {
-        const matchesSearch = `${job.title} ${job.company}`
+        const matchesSearch = `${job.title || ""} ${job.company || ""}`
           .toLowerCase()
           .includes(query);
         return (
           matchesSearch &&
           (!location || job.location === location) &&
-          (!experience || job.experience === experience) &&
+          (!experience || (job.eligibility || job.experience) === experience) &&
           (!type || job.type === type)
         );
+      }).sort((first, second) => {
+        if (sortBy === "deadline") {
+          const firstDeadline = parseJobDate(first.deadline) ?? Infinity;
+          const secondDeadline = parseJobDate(second.deadline) ?? Infinity;
+          return firstDeadline - secondDeadline;
+        }
+
+        const firstPosted = parseJobDate(first.postedAt) ?? 0;
+        const secondPosted = parseJobDate(second.postedAt) ?? 0;
+        return secondPosted - firstPosted;
       })
     : [];
 
@@ -86,7 +107,7 @@ const JobsPage = () => {
                 label: "Experience level",
                 value: experience,
                 onChange: setExperience,
-                options: getOptions("experience"),
+                options: getExperienceOptions(),
               },
               {
                 label: "Job type",
@@ -113,6 +134,20 @@ const JobsPage = () => {
                 </select>
               </label>
             ))}
+
+            <label className="block md:col-span-2 xl:col-span-1">
+              <span className="mb-2 block text-sm font-medium text-gray-200">
+                Sort by
+              </span>
+              <select
+                value={sortBy}
+                onChange={(event) => setSortBy(event.target.value)}
+                className="min-h-12 w-full border border-gray-600 bg-black/60 px-4 text-white outline-none focus:border-orange"
+              >
+                <option value="newest">Newest</option>
+                <option value="deadline">Upcoming deadline</option>
+              </select>
+            </label>
           </div>
         </section>
 
