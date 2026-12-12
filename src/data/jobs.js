@@ -2,7 +2,7 @@ export const jobListings = [
   {
     id: "superset-job",
     title: "Job Opportunity",
-    company: "Superset",
+    company: "Congnigent",
     location: "India",
     experience: "Student / Fresher",
     type: "Full-time",
